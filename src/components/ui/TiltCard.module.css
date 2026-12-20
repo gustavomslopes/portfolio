@@ -1,0 +1,57 @@
+.tilt {
+  --x: 50%;
+  --y: 50%;
+  position: relative;
+  height: 100%;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Borda iluminada: um gradiente que só aparece na "moldura" de 1px.
+   A máscara recorta o miolo e deixa visível apenas o padding. */
+.tilt::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: 3;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(260px circle at var(--x) var(--y), rgba(255, 255, 255, 0.55), transparent 45%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+
+/* Brilho suave por dentro do card */
+.spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--x) var(--y), rgba(255, 255, 255, 0.07), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .tilt:hover::before,
+  .tilt:hover .spotlight {
+    opacity: 1;
+  }
+}
+
+/* Toque: leve "afundar" ao pressionar */
+@media (hover: none) {
+  .tilt:active {
+    transform: scale(0.98);
+  }
+}
