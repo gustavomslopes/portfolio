@@ -13,7 +13,7 @@ export default function ProjectCard({ project, index }) {
 
   return (
     <TiltCard className={styles.card}>
-      <div className={styles.cover} data-cursor={project.repo ? 'view' : undefined}>
+      <div className={styles.cover}>
         {project.image ? (
           <img src={project.image} alt={`Captura de tela do projeto ${project.title}`} loading="lazy" />
         ) : project.terminal ? (

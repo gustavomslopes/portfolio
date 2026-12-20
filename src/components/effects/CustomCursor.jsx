@@ -6,9 +6,8 @@ import styles from './CustomCursor.module.css'
 /**
  * Cursor customizado (só é montado no PC, veja App.jsx).
  * - ponto: segue o mouse exatamente;
- * - anel: segue com atraso de mola e muda de forma conforme o elemento:
- *     data-cursor="hover" (ou qualquer link/botão) → anel cresce
- *     data-cursor="view"  → anel grande com o texto "Ver"
+ * - anel: segue com atraso de mola e cresce sobre elementos clicáveis
+ *   (links, botões ou qualquer elemento com data-cursor="hover").
  */
 export default function CustomCursor() {
   const { x, y } = useMousePosition()
@@ -27,8 +26,7 @@ export default function CustomCursor() {
     // qual elemento o mouse está, em vez de um listener por elemento.
     const handleOver = (event) => {
       const target = event.target.closest('[data-cursor], a, button')
-      if (!target) return setVariant('default')
-      setVariant(target.dataset.cursor === 'view' ? 'view' : 'hover')
+      setVariant(target ? 'hover' : 'default')
     }
     const show = () => setVisible(true)
     const hide = () => setVisible(false)
@@ -53,23 +51,16 @@ export default function CustomCursor() {
     }
   }, [])
 
-  const ringSize = { default: 36, hover: 64, view: 96 }[variant]
+  const ringSize = variant === 'hover' ? 64 : 36
 
   return (
     <div className={styles.cursor} aria-hidden="true" style={{ opacity: visible ? 1 : 0 }}>
       <motion.div
-        className={`${styles.ring} ${variant === 'view' ? styles.ringView : ''}`}
+        className={styles.ring}
         style={{ x: ringX, y: ringY }}
         animate={{ width: ringSize, height: ringSize, scale: pressed ? 0.8 : 1 }}
         transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-      >
-        <motion.span
-          className={styles.label}
-          animate={{ opacity: variant === 'view' ? 1 : 0, scale: variant === 'view' ? 1 : 0.5 }}
-        >
-          Ver
-        </motion.span>
-      </motion.div>
+      />
       <motion.div
         className={styles.dot}
         style={{ x, y }}
