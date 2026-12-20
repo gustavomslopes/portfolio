@@ -78,6 +78,8 @@ export default function About() {
           opacity: 0,
           duration: 1.1,
           ease: 'expo.out',
+          // ao terminar, remove o transform inline para o hover do CSS funcionar
+          clearProps: 'transform',
           scrollTrigger: { trigger: item, start: 'top 85%' },
         })
       })
