@@ -1,8 +1,9 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { FiArrowUpRight } from 'react-icons/fi'
 import { gsap, useGSAP } from '../../lib/gsap'
-import { useReducedMotion } from '../../hooks/useMediaQuery'
+import { useIsTouch, useReducedMotion } from '../../hooks/useMediaQuery'
 import { allSkills, skillGroups, softSkills } from '../../data/skills'
+import { getTechIcon } from '../../data/techIcons'
 import { certificates } from '../../data/certificates'
 import Section from '../ui/Section'
 import Marquee from '../effects/Marquee'
@@ -11,6 +12,20 @@ import styles from './Skills.module.css'
 export default function Skills() {
   const root = useRef(null)
   const reduced = useReducedMotion()
+  const isTouch = useIsTouch()
+
+  // Celular (sem hover): o bloco "acende" quando passa pelo centro da tela.
+  // O rootMargin reduz a área observada a uma faixa de 30% no meio da tela.
+  useEffect(() => {
+    if (!isTouch) return
+    const observer = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((entry) => entry.target.classList.toggle(styles.lit, entry.isIntersecting)),
+      { rootMargin: '-35% 0px -35% 0px' },
+    )
+    root.current.querySelectorAll('[data-chip]').forEach((tile) => observer.observe(tile))
+    return () => observer.disconnect()
+  }, [isTouch])
 
   // Metade das tecnologias em cada faixa
   const half = Math.ceil(allSkills.length / 2)
@@ -19,20 +34,23 @@ export default function Skills() {
     () => {
       if (reduced) return
 
-      // Cada grupo: o card sobe e depois os chips entram em cascata
+      // Cada grupo: o título sobe e os blocos de ícones "viram" em cascata,
+      // como cartas (rotationX de -90° até 0°, com perspectiva 3D)
       gsap.utils.toArray('[data-group]').forEach((group) => {
         gsap
           .timeline({ scrollTrigger: { trigger: group, start: 'top 85%' } })
-          .from(group, { y: 50, opacity: 0, duration: 0.9, ease: 'expo.out' })
+          .from(group.querySelector('h3'), { y: 30, opacity: 0, duration: 0.8, ease: 'expo.out' })
           .from(
             group.querySelectorAll('[data-chip]'),
             {
-              y: 16,
+              rotationX: -90,
+              y: 30,
               opacity: 0,
-              scale: 0.8,
-              duration: 0.5,
-              ease: 'back.out(2)',
-              stagger: 0.04,
+              transformPerspective: 600,
+              transformOrigin: '50% 100%',
+              duration: 0.8,
+              ease: 'back.out(1.6)',
+              stagger: { each: 0.05, from: 'start' },
               clearProps: 'transform', // libera o transform para o hover do CSS
             },
             '-=0.5',
@@ -78,12 +96,19 @@ export default function Skills() {
           {skillGroups.map((group) => (
             <article key={group.title} data-group className={styles.group}>
               <h3 className={styles.groupTitle}>{group.title}</h3>
-              <ul className={styles.chips}>
-                {group.items.map((item) => (
-                  <li key={item} data-chip className={styles.chip}>
-                    {item}
-                  </li>
-                ))}
+              <ul className={styles.tiles}>
+                {group.items.map((item) => {
+                  const { icon: Icon, color } = getTechIcon(item)
+                  return (
+                    // --brand: variável CSS com a cor da marca deste bloco
+                    <li key={item} data-chip className={styles.tile} style={{ '--brand': color }}>
+                      <span className={styles.tileIcon}>
+                        <Icon aria-hidden="true" />
+                      </span>
+                      <span className={styles.tileName}>{item}</span>
+                    </li>
+                  )
+                })}
               </ul>
             </article>
           ))}

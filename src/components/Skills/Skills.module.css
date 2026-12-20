@@ -10,30 +10,24 @@
 /* -------- Grupos -------- */
 .groups {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
+  gap: clamp(2.5rem, 5vw, 3.5rem);
 }
 
-@media (min-width: 640px) {
-  .groups {
-    grid-template-columns: repeat(2, 1fr);
+/* PC: título à esquerda, grade de ícones à direita */
+.group {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 860px) {
+  .group {
+    grid-template-columns: 220px 1fr;
+    align-items: start;
   }
 }
 
-.group {
-  padding: 1.5rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  transition: border-color 0.4s;
-}
-
-.group:hover {
-  border-color: var(--border-strong);
-}
-
 .groupTitle {
-  margin-bottom: 1rem;
+  padding-top: 0.5rem;
   font-family: var(--font-mono);
   font-size: 0.8rem;
   font-weight: 400;
@@ -42,27 +36,109 @@
   color: var(--text-muted);
 }
 
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+/* -------- Blocos de ícones -------- */
+.tiles {
+  display: grid;
+  /* auto-fill: cabem quantas colunas de no mínimo 104px a largura permitir */
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 0.75rem;
 }
 
-.chip {
-  padding: 0.45rem 0.9rem;
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  font-size: 0.9rem;
+.tile {
+  --brand: #ffffff; /* sobrescrito por bloco no JSX */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  aspect-ratio: 1;
+  padding: 0.75rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: center;
+  overflow: hidden;
+  transition:
+    border-color 0.5s var(--ease-out),
+    background 0.5s var(--ease-out),
+    transform 0.5s var(--ease-out);
+}
+
+/* Brilho na cor da marca, escondido até "acender" */
+.tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 40%, var(--brand), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-out);
+  pointer-events: none;
+}
+
+.tileIcon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  color: var(--text-muted);
+  transition:
+    color 0.5s var(--ease-out),
+    transform 0.6s var(--ease-out),
+    filter 0.5s var(--ease-out);
+}
+
+.tileName {
+  position: relative;
+  font-size: 0.78rem;
+  line-height: 1.25;
+  color: var(--text-muted);
+  transition: color 0.5s;
+}
+
+/* Estado aceso: no PC pelo hover/foco, no celular ao tocar (:active) ou
+   pela classe .lit (bloco passando no centro da tela) */
+.tile:active,
+.tile.lit {
+  border-color: color-mix(in srgb, var(--brand) 55%, var(--border));
+}
+.tile:active::before,
+.tile.lit::before {
+  opacity: 0.14;
+}
+.tile:active .tileIcon,
+.tile.lit .tileIcon {
+  color: var(--brand);
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 14px color-mix(in srgb, var(--brand) 60%, transparent));
+}
+.tile:active .tileName,
+.tile.lit .tileName {
   color: var(--text);
-  transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.3s var(--ease-out);
 }
 
 @media (hover: hover) {
-  .chip:hover {
-    background: var(--accent);
-    color: var(--bg);
-    border-color: var(--accent);
-    transform: translateY(-3px);
+  .tile:hover {
+    border-color: color-mix(in srgb, var(--brand) 55%, var(--border));
+    transform: translateY(-6px);
+  }
+  .tile:hover::before {
+    opacity: 0.14;
+  }
+  .tile:hover .tileIcon {
+    color: var(--brand);
+    transform: scale(1.15) rotate(-6deg);
+    filter: drop-shadow(0 0 14px color-mix(in srgb, var(--brand) 60%, transparent));
+  }
+  .tile:hover .tileName {
+    color: var(--text);
+  }
+}
+
+@media (max-width: 480px) {
+  .tiles {
+    grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+    gap: 0.6rem;
   }
 }
 
