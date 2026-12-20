@@ -1,0 +1,191 @@
+/* -------- Título gigante -------- */
+.cta {
+  position: relative;
+  display: block;
+  margin-bottom: clamp(3rem, 7vw, 5rem);
+  font-size: clamp(3rem, 11vw, 9.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+}
+
+.ctaOutline {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--border-strong);
+}
+
+/* Camada preenchida exatamente em cima da vazada */
+.ctaFill {
+  position: absolute;
+  inset: 0;
+  color: var(--accent);
+  clip-path: inset(0% 100% 0% 0%); /* começa totalmente "recortada" */
+}
+
+/* PC: preenche da esquerda para a direita no hover */
+.ctaHover .ctaFill {
+  transition: clip-path 0.9s var(--ease-out);
+}
+.ctaHover:hover .ctaFill,
+.ctaHover:focus-visible .ctaFill {
+  clip-path: inset(0% 0% 0% 0%);
+}
+
+/* -------- Conteúdo -------- */
+.grid {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 4rem);
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr 1.1fr;
+    align-items: start;
+  }
+}
+
+.text {
+  max-width: 30rem;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  color: var(--text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.copy {
+  position: relative;
+  min-height: 52px;
+  min-width: 170px;
+  padding: 0 1.4rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  overflow: hidden;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.copy:hover {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.copyLabel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.time {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.timeDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: blink 2s ease-in-out infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+/* -------- Links -------- */
+.links {
+  border-top: 1px solid var(--border);
+}
+
+.links li {
+  border-bottom: 1px solid var(--border);
+}
+
+.link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.4rem 0.5rem;
+  isolation: isolate;
+}
+
+.link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--surface);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.linkIcon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  font-size: 1.05rem;
+  transition: background 0.4s, color 0.4s;
+}
+
+.linkText {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.linkLabel {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+}
+
+.linkValue {
+  font-size: clamp(1rem, 2.4vw, 1.35rem);
+  font-weight: 500;
+  color: var(--text);
+  overflow-wrap: anywhere; /* e-mail longo quebra em vez de vazar no celular */
+}
+
+.linkArrow {
+  flex-shrink: 0;
+  font-size: 1.4rem;
+  color: var(--text-muted);
+  transition: transform 0.5s var(--ease-out), color 0.3s;
+}
+
+@media (hover: hover) {
+  .link:hover::before {
+    transform: scaleY(1);
+  }
+  .link:hover .linkIcon {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .link:hover .linkArrow {
+    transform: rotate(45deg);
+    color: var(--accent);
+  }
+}
