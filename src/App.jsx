@@ -1,3 +1,30 @@
+import { useEffect, useState } from 'react'
+import Loader from './components/Loader/Loader'
+import Hero from './components/Hero/Hero'
+import { useLenis } from './hooks/useLenis'
+import { useReducedMotion } from './hooks/useMediaQuery'
+
 export default function App() {
-  return <main />
+  const [loading, setLoading] = useState(true) // Loader está na tela?
+  const [revealed, setRevealed] = useState(false) // cortina começou a subir?
+  const reduced = useReducedMotion()
+
+  // Rolagem suave só depois do Loader
+  useLenis(!loading && !reduced)
+
+  // Trava a rolagem enquanto o Loader está na tela
+  useEffect(() => {
+    document.documentElement.style.overflow = loading ? 'hidden' : ''
+  }, [loading])
+
+  return (
+    <>
+      {loading && (
+        <Loader onReveal={() => setRevealed(true)} onComplete={() => setLoading(false)} />
+      )}
+      <main>
+        <Hero ready={revealed} />
+      </main>
+    </>
+  )
 }
