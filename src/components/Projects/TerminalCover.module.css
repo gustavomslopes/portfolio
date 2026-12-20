@@ -50,6 +50,10 @@
 }
 
 .line {
+  /* flex-shrink: 0 impede o flexbox de "espremer" as linhas quando o texto
+     passa da altura da janela; sem isso, uma linha quebrada em duas (como a
+     dos bits) seria comprimida e invadiria a linha de baixo */
+  flex-shrink: 0;
   min-height: 1.5em;
   white-space: pre;
 }
