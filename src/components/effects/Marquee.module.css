@@ -1,0 +1,45 @@
+.marquee {
+  overflow: hidden;
+  padding: 0.4rem 0;
+  will-change: transform;
+}
+
+.track {
+  display: flex;
+  width: max-content; /* a faixa tem a largura do conteúdo, não da tela */
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  font-size: clamp(2.5rem, 8vw, 6.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: var(--text);
+  transition: color 0.4s;
+}
+
+.separator {
+  margin: 0 clamp(1rem, 3vw, 2.5rem);
+  font-size: 0.4em;
+  color: var(--text-dim);
+}
+
+/* Versão vazada (só contorno) */
+.outlined .item {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--border-strong);
+}
+
+@media (hover: hover) {
+  .item:hover {
+    color: var(--accent);
+  }
+  .outlined .item:hover {
+    color: transparent;
+    -webkit-text-stroke-color: var(--accent);
+  }
+}

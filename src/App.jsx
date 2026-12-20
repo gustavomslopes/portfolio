@@ -4,6 +4,7 @@ import Navbar from './components/Navbar/Navbar'
 import Hero from './components/Hero/Hero'
 import About from './components/About/About'
 import Projects from './components/Projects/Projects'
+import Skills from './components/Skills/Skills'
 import { useLenis } from './hooks/useLenis'
 import { useReducedMotion } from './hooks/useMediaQuery'
 
@@ -30,6 +31,7 @@ export default function App() {
         <Hero ready={revealed} />
         <About />
         <Projects />
+        <Skills />
       </main>
     </>
   )

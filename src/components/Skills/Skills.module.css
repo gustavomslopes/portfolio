@@ -1,0 +1,211 @@
+/* As faixas ocupam a largura toda da tela, mesmo dentro do .container */
+.marquees {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-bottom: clamp(3rem, 7vw, 5rem);
+  border-block: 1px solid var(--border);
+  padding: 1rem 0;
+}
+
+/* -------- Grupos -------- */
+.groups {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .groups {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.group {
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: border-color 0.4s;
+}
+
+.group:hover {
+  border-color: var(--border-strong);
+}
+
+.groupTitle {
+  margin-bottom: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  color: var(--text);
+  transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.3s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .chip:hover {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+    transform: translateY(-3px);
+  }
+}
+
+.soft {
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.soft span {
+  margin-right: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+}
+
+/* -------- Certificados -------- */
+.certs {
+  margin-top: clamp(4rem, 9vw, 7rem);
+}
+
+.certsHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.certsTitle {
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+}
+
+.certsCount {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.cert {
+  position: relative;
+  overflow: hidden;
+}
+
+.certLine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--border-strong);
+  transform-origin: left;
+}
+
+.cert:last-child {
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.certRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  gap: 0.25rem 1rem;
+  padding: 1.25rem 0.75rem;
+  isolation: isolate;
+}
+
+/* Fundo que "sobe" no hover */
+.certRow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--surface);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.5s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .certRow:hover::before {
+    transform: scaleY(1);
+  }
+  .certRow:hover .certName {
+    transform: translateX(8px);
+  }
+}
+
+.certYear,
+.certHours {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.certName {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  font-weight: 500;
+  color: var(--text);
+  transition: transform 0.5s var(--ease-out);
+}
+
+.certIssuer {
+  grid-column: 2;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.certHours {
+  grid-column: 2;
+}
+
+.certYear,
+.certName,
+.certIssuer,
+.certHours {
+  display: block;
+}
+
+.certArrow {
+  display: inline;
+  vertical-align: middle;
+}
+
+/* PC: tudo numa linha só, como uma tabela */
+@media (min-width: 860px) {
+  .certRow {
+    grid-template-columns: 5rem 1.6fr 1fr 4rem;
+    align-items: center;
+    padding: 1.5rem 1rem;
+  }
+  .certIssuer,
+  .certHours {
+    grid-column: auto;
+  }
+  .certHours {
+    text-align: right;
+  }
+}
