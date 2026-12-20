@@ -3,9 +3,10 @@ import { getLenis } from '../../hooks/useLenis'
 import { profile } from '../../data/profile'
 import styles from './Footer.module.css'
 
-export default function Footer() {
-  const year = new Date().getFullYear()
+// Calculado uma vez, ao carregar o arquivo (fora da renderização)
+const YEAR = new Date().getFullYear()
 
+export default function Footer() {
   const backToTop = () => {
     const lenis = getLenis()
     if (lenis) lenis.scrollTo(0, { duration: 2 })
@@ -19,7 +20,7 @@ export default function Footer() {
 
         <div className={styles.bottom}>
           <p>
-            © {year} {profile.name}. Feito com React, GSAP e Three.js.
+            © {YEAR} {profile.name}. Feito com React, GSAP e Three.js.
           </p>
           <button type="button" className={styles.top} onClick={backToTop} data-cursor="hover">
             Voltar ao topo
