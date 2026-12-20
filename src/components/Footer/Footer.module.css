@@ -4,13 +4,25 @@
   overflow: hidden;
 }
 
-/* Nome enorme, "cortado" em gradiente na parte de baixo */
+/* Container do nome: centraliza e define a largura que o texto deve ocupar */
+.nameWrap {
+  display: flex;
+  justify-content: center;
+}
+
+/* Nome enorme em gradiente. O font-size é calculado no Footer.jsx para
+   caber exatamente na largura; 12vw é só o valor inicial antes do cálculo. */
 .name {
-  font-size: clamp(3.5rem, 15vw, 13rem);
+  display: inline-block; /* largura = largura do texto, para poder medir */
+  font-size: 12vw;
   font-weight: 700;
-  line-height: 0.85;
+  line-height: 1;
+  /* espaço extra embaixo: o gradiente (background-clip: text) só pinta dentro
+     da caixa, então sem isso a "perninha" do p seria cortada */
+  padding: 0 0.04em 0.12em;
   letter-spacing: -0.06em;
   white-space: nowrap;
+  text-align: center;
   background: linear-gradient(to bottom, var(--surface-2) 30%, var(--bg));
   -webkit-background-clip: text;
   background-clip: text;
