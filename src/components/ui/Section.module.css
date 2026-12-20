@@ -1,0 +1,36 @@
+.section {
+  position: relative;
+  padding: var(--section-y) 0;
+}
+
+.header {
+  margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.index {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.line {
+  flex: 1;
+  height: 1px;
+  background: var(--border-strong);
+  transform-origin: left;
+}
+
+.title {
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: var(--accent);
+}

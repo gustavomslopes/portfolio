@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import Loader from './components/Loader/Loader'
 import Navbar from './components/Navbar/Navbar'
 import Hero from './components/Hero/Hero'
+import About from './components/About/About'
 import { useLenis } from './hooks/useLenis'
 import { useReducedMotion } from './hooks/useMediaQuery'
 
@@ -26,6 +27,7 @@ export default function App() {
       <Navbar visible={revealed} />
       <main>
         <Hero ready={revealed} />
+        <About />
       </main>
     </>
   )
