@@ -105,6 +105,11 @@ html.lenis body {
   overflow: hidden;
 }
 
+/* Menu mobile aberto: trava a rolagem da página */
+html.menu-open {
+  overflow: hidden;
+}
+
 /* ============ Cursor customizado ============ */
 html.has-custom-cursor,
 html.has-custom-cursor * {

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import Loader from './components/Loader/Loader'
+import Navbar from './components/Navbar/Navbar'
 import Hero from './components/Hero/Hero'
 import { useLenis } from './hooks/useLenis'
 import { useReducedMotion } from './hooks/useMediaQuery'
@@ -22,6 +23,7 @@ export default function App() {
       {loading && (
         <Loader onReveal={() => setRevealed(true)} onComplete={() => setLoading(false)} />
       )}
+      <Navbar visible={revealed} />
       <main>
         <Hero ready={revealed} />
       </main>
