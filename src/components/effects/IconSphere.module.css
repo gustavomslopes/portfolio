@@ -1,0 +1,33 @@
+.sphere {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 42vw, 520px);
+  user-select: none;
+  /* brilho suave no centro, como um "núcleo" da esfera */
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.05), transparent 55%);
+}
+
+/* No celular: o arrasto horizontal gira a esfera, o vertical rola a página */
+.touch {
+  touch-action: pan-y;
+}
+
+.item {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+  color: var(--text-muted);
+  will-change: transform, opacity;
+  transition:
+    color 0.5s var(--ease-out),
+    filter 0.5s var(--ease-out);
+}
+
+/* Ícones na frente da esfera acendem na cor da marca */
+.lit {
+  color: var(--brand);
+  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--brand) 60%, transparent));
+}

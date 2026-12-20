@@ -36,6 +36,7 @@ export const softSkills = [
   'Aprendizado rápido',
 ]
 
-// Todas as tecnologias numa lista só (usada na faixa animada/marquee).
-// flatMap percorre cada grupo e "achata" os arrays de items em um único array.
-export const allSkills = skillGroups.slice(0, 3).flatMap((group) => group.items)
+// Todas as tecnologias numa lista só (usada na esfera de ícones).
+// flatMap percorre cada grupo e "achata" os arrays de items em um único array;
+// o Set remove repetições, caso alguma tecnologia esteja em dois grupos.
+export const allSkills = [...new Set(skillGroups.flatMap((group) => group.items))]

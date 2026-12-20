@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { FiArrowUpRight } from 'react-icons/fi'
 import { gsap, useGSAP } from '../../lib/gsap'
 import { useIsTouch, useReducedMotion } from '../../hooks/useMediaQuery'
@@ -6,7 +6,7 @@ import { allSkills, skillGroups, softSkills } from '../../data/skills'
 import { getTechIcon } from '../../data/techIcons'
 import { certificates } from '../../data/certificates'
 import Section from '../ui/Section'
-import Marquee from '../effects/Marquee'
+import IconSphere from '../effects/IconSphere'
 import styles from './Skills.module.css'
 
 export default function Skills() {
@@ -27,8 +27,8 @@ export default function Skills() {
     return () => observer.disconnect()
   }, [isTouch])
 
-  // Metade das tecnologias em cada faixa
-  const half = Math.ceil(allSkills.length / 2)
+  // Nome do ícone que está mais à frente na esfera
+  const [focus, setFocus] = useState(allSkills[0])
 
   useGSAP(
     () => {
@@ -87,9 +87,26 @@ export default function Skills() {
   return (
     <Section id="competencias" index="03" title="Competências">
       <div ref={root}>
-        <div className={styles.marquees}>
-          <Marquee items={allSkills.slice(0, half)} />
-          <Marquee items={allSkills.slice(half)} reverse outlined duration={45} />
+        <div className={styles.stack}>
+          <div className={styles.stackText}>
+            <p className={styles.stackLabel}>Minha stack</p>
+            <p className={styles.stackLead}>
+              Do hardware ao front-end: as linguagens, frameworks e ferramentas que uso nos meus
+              projetos.
+            </p>
+            <p className={styles.stackFocus}>
+              <span className={styles.stackFocusLabel}>Em foco</span>
+              {/* key muda a cada troca → o React recria o span e a animação CSS roda de novo */}
+              <span key={focus} className={styles.stackFocusName}>
+                {focus}
+              </span>
+            </p>
+            <p className={styles.stackHint}>
+              {isTouch ? 'Arraste para girar' : 'Mova o mouse sobre a esfera para girar'}
+            </p>
+          </div>
+
+          <IconSphere items={allSkills} onFocusChange={setFocus} />
         </div>
 
         <div className={styles.groups}>
