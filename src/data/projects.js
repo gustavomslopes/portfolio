@@ -1,40 +1,55 @@
-// Coloque imagens em src/assets/projects e importe aqui, ou deixe image: null
-// para usar o fundo gerado automaticamente.
+// Projetos exibidos em cards. Para usar uma imagem, coloque o arquivo em
+// src/assets/projects, importe aqui e passe em `image`; com null, o card
+// usa um fundo gerado automaticamente.
 export const projects = [
   {
-    title: 'Dashboard Financeiro',
+    title: 'RemedySync',
     description:
-      'Painel com gráficos interativos para acompanhar receitas, despesas e metas mensais.',
-    tags: ['React', 'TypeScript', 'Chart.js'],
+      'Caixa organizadora de medicamentos para idosos, feita para a ONG Movita Care. Protótipo com ESP32, sensor de peso (HX711), microservos e buzzer, e app Android em Java com histórico e alertas via Wi-Fi.',
+    tags: ['Java', 'Android', 'ESP32', 'IoT'],
+    team: 'Equipe de 7 pessoas',
     image: null,
-    repo: 'https://github.com/gustavomslopes',
+    repo: '',
     demo: '',
   },
   {
-    title: 'E-commerce Minimalista',
+    title: 'Mane Delivery',
     description:
-      'Loja virtual com carrinho, filtros por categoria e checkout responsivo.',
-    tags: ['React', 'Node.js', 'MongoDB'],
+      'Sistema desktop de gestão de pedidos com cadastros, acompanhamento de status, camada de acesso a dados (DAL), relatórios em PDF e gráficos de vendas.',
+    tags: ['Java', 'JavaFX', 'PostgreSQL'],
+    team: 'Equipe de 3 pessoas',
     image: null,
-    repo: 'https://github.com/gustavomslopes',
+    repo: 'https://github.com/gustavomslopes/mane-delivery',
     demo: '',
   },
   {
-    title: 'API de Tarefas',
+    title: 'Mini-SGBD',
     description:
-      'API REST com autenticação JWT, testes automatizados e documentação Swagger.',
-    tags: ['Node.js', 'Express', 'PostgreSQL'],
+      'Interpretador SQL em C que tokeniza e executa comandos DDL e DML com WHERE, AND/OR, BETWEEN, chave primária e estrangeira, sobre listas encadeadas dinâmicas.',
+    tags: ['C', 'SQL', 'Estruturas de Dados'],
+    team: '',
     image: null,
-    repo: 'https://github.com/gustavomslopes',
+    repo: 'https://github.com/gustavomslopes/bd-com-listasencadeadas-dinamicas',
     demo: '',
   },
   {
-    title: 'App de Clima',
+    title: 'API REST de Academia',
     description:
-      'Previsão do tempo em tempo real com busca por cidade e animações por condição climática.',
-    tags: ['JavaScript', 'API REST', 'CSS'],
+      'Endpoints de cadastro de atletas e registro de treinos com persistência em SQLite, consumidos por um front-end em JavaScript.',
+    tags: ['Java', 'Spring Boot', 'SQLite', 'JavaScript'],
+    team: '',
     image: null,
-    repo: 'https://github.com/gustavomslopes',
+    repo: 'https://github.com/gustavomslopes/academia-bjj',
+    demo: '',
+  },
+  {
+    title: 'Compressão com Huffman',
+    description:
+      'Compressão de texto com Árvore de Huffman: codificação por palavras, gravação bit a bit em arquivo binário e reconstrução da árvore na decodificação.',
+    tags: ['C', 'Algoritmos', 'Estruturas de Dados'],
+    team: '',
+    image: null,
+    repo: 'https://github.com/gustavomslopes/codificacao-e-decodificacao-huffman',
     demo: '',
   },
 ]
