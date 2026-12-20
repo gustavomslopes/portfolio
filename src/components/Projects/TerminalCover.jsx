@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useInView } from 'framer-motion'
 import { useReducedMotion } from '../../hooks/useMediaQuery'
+import WindowBar from './WindowBar'
 import styles from './TerminalCover.module.css'
 
 const TYPE_DELAY = 30 // ms entre letras digitadas (mais um pouco de aleatoriedade)
@@ -69,12 +70,7 @@ export default function TerminalCover({ session }) {
       role="img"
       aria-label={`Terminal mostrando a execução real do programa (${session.title})`}
     >
-      <div className={styles.bar} aria-hidden="true">
-        <span className={styles.dot} />
-        <span className={styles.dot} />
-        <span className={styles.dot} />
-        <span className={styles.title}>{session.title}</span>
-      </div>
+      <WindowBar title={session.title} />
 
       <div className={styles.screen} aria-hidden="true">
         {visible.map((line, index) => {
