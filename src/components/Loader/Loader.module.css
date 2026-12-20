@@ -1,0 +1,61 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--bg);
+  /* clip-path "corta" o elemento; o GSAP anima de inteiro até sumir para cima */
+  clip-path: inset(0% 0% 0% 0%);
+  display: flex;
+  align-items: flex-end;
+  padding: var(--gutter);
+}
+
+.content {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding-bottom: 1.5rem;
+}
+
+/* A "máscara": esconde o texto enquanto ele sobe de baixo */
+.mask {
+  display: inline-block;
+  overflow: hidden;
+}
+
+.word {
+  display: inline-block;
+}
+
+.count {
+  font-size: clamp(5rem, 22vw, 15rem);
+  font-weight: 600;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}

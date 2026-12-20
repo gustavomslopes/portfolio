@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import Lenis from 'lenis'
+import { ScrollTrigger } from '../lib/gsap'
 
 // Guardamos a instância aqui para outros componentes (ex.: o Loader)
 // poderem pausar ou retomar a rolagem com getLenis()?.stop() / start().
@@ -24,6 +25,9 @@ export function useLenis(enabled = true) {
       anchors: { offset: -72 },
     })
     lenisInstance = lenis
+    // A cada quadro de rolagem suave, avisa o ScrollTrigger do GSAP para
+    // que as animações ligadas ao scroll fiquem sincronizadas.
+    lenis.on('scroll', ScrollTrigger.update)
 
     return () => {
       lenis.destroy()
