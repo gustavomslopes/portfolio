@@ -1,0 +1,89 @@
+.terminal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: #0c0c0c;
+  /* container query: permite usar "cqi" (1% da largura deste elemento) */
+  container-type: inline-size;
+}
+
+/* Barra de título da janela */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.55rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.title {
+  margin-left: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+/* Área de texto: ancorada embaixo, as linhas antigas somem pelo topo */
+.screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding: 0.7rem 0.9rem;
+  font-family: var(--font-mono);
+  /* cada caractere mono ocupa ~0.6em: a fonte é calculada para que
+     `--cols` caracteres caibam exatamente na largura disponível */
+  font-size: min(0.78rem, calc((100cqi - 1.8rem) / (var(--cols) * 0.6)));
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.line {
+  min-height: 1.5em;
+  white-space: pre;
+}
+
+.cmd {
+  color: var(--text);
+}
+
+.prompt {
+  color: var(--accent);
+}
+
+.strong {
+  color: var(--accent);
+}
+
+/* Linha longa (sequência de bits) quebra em vez de ser cortada */
+.wrap {
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  background: var(--text);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}

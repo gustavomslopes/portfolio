@@ -1,5 +1,6 @@
 import { FiArrowUpRight, FiGithub, FiUsers } from 'react-icons/fi'
 import TiltCard from '../ui/TiltCard'
+import TerminalCover from './TerminalCover'
 import styles from './ProjectCard.module.css'
 
 // Cinco padrões de capa (definidos no CSS), escolhidos pela posição do projeto
@@ -15,6 +16,9 @@ export default function ProjectCard({ project, index }) {
       <div className={styles.cover} data-cursor={project.repo ? 'view' : undefined}>
         {project.image ? (
           <img src={project.image} alt={`Captura de tela do projeto ${project.title}`} loading="lazy" />
+        ) : project.terminal ? (
+          // Programas de terminal: janela com a execução real "sendo digitada"
+          <TerminalCover session={project.terminal} />
         ) : (
           // Capa gerada só com CSS quando não há imagem
           <div className={`${styles.art} ${styles[pattern]}`} aria-hidden="true">

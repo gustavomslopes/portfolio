@@ -1,6 +1,9 @@
-// Projetos exibidos em cards. Para usar uma imagem, coloque o arquivo em
-// src/assets/projects, importe aqui e passe em `image`; com null, o card
-// usa um fundo gerado automaticamente.
+// Projetos exibidos em cards. Capa, por ordem de prioridade:
+//  1. `image`: imagem em src/assets/projects (importe aqui);
+//  2. `terminal`: sessão de terminal animada (src/data/terminalSessions.js);
+//  3. nenhuma das duas: fundo gerado automaticamente.
+import { huffmanSession, miniSgbdSession } from './terminalSessions'
+
 export const projects = [
   {
     title: 'RemedySync',
@@ -29,6 +32,7 @@ export const projects = [
     tags: ['C', 'SQL', 'Estruturas de Dados'],
     team: '',
     image: null,
+    terminal: miniSgbdSession,
     repo: 'https://github.com/gustavomslopes/bd-com-listas-encadeadas-dinamicas',
     demo: '',
   },
@@ -49,6 +53,7 @@ export const projects = [
     tags: ['C', 'Algoritmos', 'Estruturas de Dados'],
     team: '',
     image: null,
+    terminal: huffmanSession,
     repo: 'https://github.com/gustavomslopes/codificacao-e-decodificacao-huffman',
     demo: '',
   },
