@@ -29,7 +29,7 @@ export const projects = [
     tags: ['C', 'SQL', 'Estruturas de Dados'],
     team: '',
     image: null,
-    repo: 'https://github.com/gustavomslopes/bd-com-listasencadeadas-dinamicas',
+    repo: 'https://github.com/gustavomslopes/bd-com-listas-encadeadas-dinamicas',
     demo: '',
   },
   {
