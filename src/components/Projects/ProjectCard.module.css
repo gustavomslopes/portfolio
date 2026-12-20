@@ -13,7 +13,7 @@
   background: var(--surface-2);
 }
 
-.cover img,
+.cover > img,
 .art {
   width: 100%;
   height: 100%;
@@ -95,7 +95,7 @@
 
 @media (hover: hover) {
   .card:hover .art,
-  .card:hover .cover img {
+  .card:hover .cover > img {
     transform: scale(1.08);
   }
   .card:hover .artTitle {

@@ -1,8 +1,13 @@
 // Projetos exibidos em cards. Capa, por ordem de prioridade:
-//  1. `image`: imagem em src/assets/projects (importe aqui);
-//  2. `terminal`: sessão de terminal animada (src/data/terminalSessions.js);
-//  3. nenhuma das duas: fundo gerado automaticamente.
+//  1. `image`: uma imagem em src/assets/projects (importe aqui);
+//  2. `gallery`: várias prints [{ src, alt }] num carrossel em janela de app;
+//  3. `terminal`: sessão de terminal animada (src/data/terminalSessions.js);
+//  4. nenhuma delas: fundo gerado automaticamente.
 import { huffmanSession, miniSgbdSession } from './terminalSessions'
+// Importar a imagem faz o Vite incluí-la no build e devolver o caminho final
+import maneMenu from '../assets/projects/mane-delivery-1.png'
+import maneNovoPedido from '../assets/projects/mane-delivery-5.png'
+import manePedidos from '../assets/projects/mane-delivery-6.png'
 
 export const projects = [
   {
@@ -22,6 +27,11 @@ export const projects = [
     tags: ['Java', 'JavaFX', 'PostgreSQL'],
     team: 'Equipe de 3 pessoas',
     image: null,
+    gallery: [
+      { src: maneMenu, alt: 'Menu inicial do Mané Delivery com logo' },
+      { src: maneNovoPedido, alt: 'Tela de cadastro de novo pedido' },
+      { src: manePedidos, alt: 'Lista de todos os pedidos com valor, data e status' },
+    ],
     repo: 'https://github.com/gustavomslopes/mane-delivery',
     demo: '',
   },
