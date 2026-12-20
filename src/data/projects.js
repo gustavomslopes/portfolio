@@ -16,7 +16,7 @@ export const projects = [
     demo: '',
   },
   {
-    title: 'Mane Delivery',
+    title: 'Mané Delivery',
     description:
       'Sistema desktop de gestão de pedidos com cadastros, acompanhamento de status, camada de acesso a dados (DAL), relatórios em PDF e gráficos de vendas.',
     tags: ['Java', 'JavaFX', 'PostgreSQL'],
