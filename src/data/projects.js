@@ -8,6 +8,8 @@ import { huffmanSession, miniSgbdSession } from './terminalSessions'
 import maneMenu from '../assets/projects/mane-delivery-1.png'
 import maneNovoPedido from '../assets/projects/mane-delivery-5.png'
 import manePedidos from '../assets/projects/mane-delivery-6.png'
+import bjjAtletas from '../assets/projects/academia-bjj-1.png'
+import bjjTreino from '../assets/projects/academia-bjj-2.png'
 
 export const projects = [
   {
@@ -47,12 +49,19 @@ export const projects = [
     demo: '',
   },
   {
-    title: 'API REST de Academia',
+    title: 'BJJ Academia',
     description:
       'Endpoints de cadastro de atletas e registro de treinos com persistência em SQLite, consumidos por um front-end em JavaScript.',
     tags: ['Java', 'Spring Boot', 'SQLite', 'JavaScript'],
     team: '',
     image: null,
+    gallery: [
+      {
+        src: bjjAtletas,
+        alt: 'Lista de atletas com faixa, peso, idade e treinos, ao lado do formulário de cadastro',
+      },
+      { src: bjjTreino, alt: 'Registro de novo treino com data, tipo e duração' },
+    ],
     repo: 'https://github.com/gustavomslopes/academia-bjj',
     demo: '',
   },
