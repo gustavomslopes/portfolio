@@ -1,11 +1,13 @@
 // Competências técnicas agrupadas, conforme o currículo.
+// Os nomes dos itens são a "chave" do ícone (techIcons.js) e ficam em português aqui;
+// os poucos que mudam em inglês estão em `terms` (src/i18n/ui.js).
 export const skillGroups = [
   {
-    title: 'Linguagens',
+    title: { pt: 'Linguagens', en: 'Languages' },
     items: ['Java', 'C', 'C++', 'Python', 'JavaScript', 'HTML/CSS', 'Swift'],
   },
   {
-    title: 'Frameworks e dados',
+    title: { pt: 'Frameworks e dados', en: 'Frameworks and data' },
     items: [
       'Node.js',
       'Express',
@@ -20,21 +22,19 @@ export const skillGroups = [
     ],
   },
   {
-    title: 'Ferramentas',
+    title: { pt: 'Ferramentas', en: 'Tools' },
     items: ['Git/GitHub', 'Postman', 'VS Code', 'Claude Code'],
   },
   {
-    title: 'Hardware e informática',
+    title: { pt: 'Hardware e informática', en: 'Hardware and IT' },
     items: ['Windows', 'Noções de Linux', 'Hardware básico', 'Protótipos com ESP32'],
   },
 ]
 
-export const softSkills = [
-  'Comunicação',
-  'Trabalho em equipe',
-  'Proatividade',
-  'Aprendizado rápido',
-]
+export const softSkills = {
+  pt: ['Comunicação', 'Trabalho em equipe', 'Proatividade', 'Aprendizado rápido'],
+  en: ['Communication', 'Teamwork', 'Proactivity', 'Fast learning'],
+}
 
 // Todas as tecnologias numa lista só (usada na esfera de ícones).
 // flatMap percorre cada grupo e "achata" os arrays de items em um único array;

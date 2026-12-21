@@ -4,6 +4,7 @@ import { FiArrowDown, FiDownload } from 'react-icons/fi'
 import { gsap, useGSAP, ScrollTrigger, SplitText } from '../../lib/gsap'
 import { useIsTouch, useReducedMotion } from '../../hooks/useMediaQuery'
 import { profile } from '../../data/profile'
+import { useLanguage } from '../../i18n/useLanguage'
 import Button from '../ui/Button'
 import styles from './Hero.module.css'
 
@@ -20,18 +21,22 @@ export default function Hero({ ready }) {
   const name = useRef(null)
   const role = useRef(null)
   const progress = useRef(0) // progresso do scroll no Hero (0 a 1), lido pela esfera
+  const introPlayed = useRef(false) // a animação de entrada já rodou?
   const isTouch = useIsTouch()
   const reduced = useReducedMotion()
+  const { t, tr } = useLanguage()
+  const roleText = tr(profile.role)
 
   const [firstName, ...lastNames] = profile.name.split(' ')
 
   useGSAP(
     () => {
       if (!ready) return
+      introPlayed.current = true
 
       // Animação de entrada ------------------------------------------------
       if (reduced) {
-        role.current.textContent = profile.role
+        role.current.textContent = roleText
         gsap.from([name.current, '[data-hero-fade]', '[data-hero-btn]'], {
           opacity: 0,
           duration: 0.8,
@@ -54,7 +59,7 @@ export default function Hero({ ready }) {
             role.current,
             {
               duration: 1.6,
-              scrambleText: { text: profile.role, chars: SCRAMBLE_CHARS, speed: 0.6 },
+              scrambleText: { text: roleText, chars: SCRAMBLE_CHARS, speed: 0.6 },
             },
             '-=0.8',
           )
@@ -92,6 +97,24 @@ export default function Hero({ ready }) {
     { scope: root, dependencies: [ready, reduced] },
   )
 
+  // Troca de idioma depois da entrada: o cargo se "embaralha" até o novo texto.
+  // (O span do cargo é preenchido pelo GSAP, não pelo React, por isso o efeito à parte.)
+  useGSAP(
+    () => {
+      if (!introPlayed.current) return // na 1ª vez quem escreve o cargo é a entrada
+      if (reduced) {
+        role.current.textContent = roleText
+        return
+      }
+      gsap.to(role.current, {
+        duration: 1.1,
+        overwrite: true, // cancela uma troca anterior que ainda esteja rodando
+        scrambleText: { text: roleText, chars: SCRAMBLE_CHARS, speed: 0.6 },
+      })
+    },
+    { scope: root, dependencies: [roleText] },
+  )
+
   return (
     <section id="inicio" ref={root} className={styles.hero}>
       <div className={styles.canvas} aria-hidden="true">
@@ -104,7 +127,7 @@ export default function Hero({ ready }) {
       <div ref={content} className={`container ${styles.content}`}>
         <p data-hero-fade className={styles.eyebrow}>
           <span className={styles.dot} />
-          Disponível para estágio · {profile.location}
+          {t.hero.available} · {tr(profile.location)}
         </p>
 
         <h1 ref={name} className={styles.name}>
@@ -118,14 +141,14 @@ export default function Hero({ ready }) {
             <span className={styles.prompt}>&gt;</span>
             {/* o texto real fica para leitores de tela; o animado é decorativo */}
             <span ref={role} aria-hidden="true" />
-            <span className="sr-only">{profile.role}</span>
+            <span className="sr-only">{roleText}</span>
             <span className={styles.caret} aria-hidden="true" />
           </p>
           <p data-hero-fade className={styles.tagline}>
-            {profile.tagline}
+            {tr(profile.tagline)}
           </p>
           <p data-hero-fade className={styles.subtitle}>
-            {profile.subtitle}
+            {tr(profile.subtitle)}
           </p>
         </div>
 
@@ -147,14 +170,14 @@ export default function Hero({ ready }) {
               variant="primary"
               icon={<FiDownload />}
             >
-              Baixar currículo
+              {t.hero.downloadCv}
             </Button>
           </div>
         </div>
       </div>
 
-      <a href="#sobre" data-hero-scroll className={styles.scroll} aria-label="Rolar para a seção Sobre">
-        <span>Role</span>
+      <a href="#sobre" data-hero-scroll className={styles.scroll} aria-label={t.hero.scrollLabel}>
+        <span>{t.hero.scroll}</span>
         <FiArrowDown className={styles.scrollIcon} />
       </a>
     </section>

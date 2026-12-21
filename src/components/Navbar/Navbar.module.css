@@ -38,6 +38,12 @@
   color: var(--text-dim);
 }
 
+.right {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
 .links {
   display: flex;
   gap: 0.25rem;

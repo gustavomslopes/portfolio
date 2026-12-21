@@ -2,21 +2,23 @@ import { useRef } from 'react'
 import { gsap, useGSAP, SplitText } from '../../lib/gsap'
 import { useReducedMotion } from '../../hooks/useMediaQuery'
 import { profile } from '../../data/profile'
+import { useLanguage } from '../../i18n/useLanguage'
 import Section from '../ui/Section'
 import Counter from '../ui/Counter'
 import styles from './About.module.css'
 
-// Linha do tempo: experiência atual primeiro, depois a formação
+// Linha do tempo: experiência atual primeiro, depois a formação.
+// Os textos ainda estão em { pt, en }; o componente escolhe o idioma com tr().
 const timeline = [
   ...profile.experience.map((item) => ({
-    type: 'Experiência',
+    type: 'experience',
     title: item.role,
     place: item.company,
     period: item.period,
     details: item.tasks,
   })),
   {
-    type: 'Formação',
+    type: 'education',
     title: profile.education.course,
     place: profile.education.institution,
     period: profile.education.period,
@@ -30,6 +32,7 @@ export default function About() {
   const track = useRef(null)
   const fill = useRef(null)
   const reduced = useReducedMotion()
+  const { lang, t, tr } = useLanguage()
 
   useGSAP(
     () => {
@@ -84,26 +87,28 @@ export default function About() {
         })
       })
     },
-    { scope: root, dependencies: [reduced] },
+    // lang: ao trocar o idioma, desfaz e refaz as animações com os textos novos
+    { scope: root, dependencies: [reduced, lang], revertOnUpdate: true },
   )
 
   return (
-    <Section id="sobre" index="01" title="Sobre mim">
+    <Section id="sobre" index="01" title={t.about.title}>
       <div ref={root}>
         <div className={styles.grid}>
-          <div ref={text} className={styles.text}>
-            {profile.about.map((paragraph) => (
+          {/* key={lang}: recria os parágrafos (quebrados pelo SplitText) a cada idioma */}
+          <div key={lang} ref={text} className={styles.text}>
+            {tr(profile.about).map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
 
           <ul className={styles.stats}>
             {profile.stats.map((stat) => (
-              <li key={stat.label} data-stat className={styles.stat}>
+              <li key={stat.label.pt} data-stat className={styles.stat}>
                 <span className={styles.statValue}>
-                  <Counter value={stat.value} suffix={stat.suffix} />
+                  <Counter value={stat.value} suffix={tr(stat.suffix)} />
                 </span>
-                <span className={styles.statLabel}>{stat.label}</span>
+                <span className={styles.statLabel}>{tr(stat.label)}</span>
               </li>
             ))}
           </ul>
@@ -115,16 +120,16 @@ export default function About() {
           </span>
 
           {timeline.map((item) => (
-            <article key={item.title} data-timeline-item className={styles.item}>
+            <article key={item.title.pt} data-timeline-item className={styles.item}>
               <span className={styles.marker} aria-hidden="true" />
               <div className={styles.itemHead}>
-                <span className={styles.type}>{item.type}</span>
-                <span className={styles.period}>{item.period}</span>
+                <span className={styles.type}>{t.about[item.type]}</span>
+                <span className={styles.period}>{tr(item.period)}</span>
               </div>
-              <h3 className={styles.itemTitle}>{item.title}</h3>
-              <p className={styles.place}>{item.place}</p>
+              <h3 className={styles.itemTitle}>{tr(item.title)}</h3>
+              <p className={styles.place}>{tr(item.place)}</p>
               <ul className={styles.details}>
-                {item.details.map((detail) => (
+                {tr(item.details).map((detail) => (
                   <li key={detail}>{detail}</li>
                 ))}
               </ul>
@@ -133,7 +138,7 @@ export default function About() {
         </div>
 
         <p className={styles.languages}>
-          <span>Idiomas</span> {profile.languages}
+          <span>{t.about.languages}</span> {tr(profile.languages)}
         </p>
       </div>
     </Section>

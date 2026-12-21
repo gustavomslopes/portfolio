@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { gsap, useGSAP } from '../../lib/gsap'
 import { useReducedMotion } from '../../hooks/useMediaQuery'
 import { profile } from '../../data/profile'
+import { useLanguage } from '../../i18n/useLanguage'
 import styles from './Loader.module.css'
 
 /**
@@ -14,6 +15,7 @@ export default function Loader({ onReveal, onComplete }) {
   const count = useRef(null)
   const bar = useRef(null)
   const reduced = useReducedMotion()
+  const { t } = useLanguage()
 
   // useGSAP funciona como um useEffect, mas desfaz as animações sozinho
   // quando o componente sai da tela. `scope` limita os seletores a este componente.
@@ -46,10 +48,10 @@ export default function Loader({ onReveal, onComplete }) {
   )
 
   return (
-    <div ref={root} className={styles.loader} role="status" aria-label="Carregando">
+    <div ref={root} className={styles.loader} role="status" aria-label={t.loading}>
       <div data-loader-content className={styles.content}>
         <p className={styles.words}>
-          {['Portfólio', '—', profile.name].map((word) => (
+          {[t.loaderWord, '—', profile.name].map((word) => (
             <span key={word} className={styles.mask}>
               <span data-loader-word className={styles.word}>
                 {word}

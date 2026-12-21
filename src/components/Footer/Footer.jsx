@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { FiArrowUp } from 'react-icons/fi'
 import { getLenis } from '../../hooks/useLenis'
 import { profile } from '../../data/profile'
+import { useLanguage } from '../../i18n/useLanguage'
 import styles from './Footer.module.css'
 
 // Calculado uma vez, ao carregar o arquivo (fora da renderização)
@@ -37,6 +38,7 @@ function useFitText() {
 
 export default function Footer() {
   const { container, text } = useFitText()
+  const { t } = useLanguage()
 
   const backToTop = () => {
     const lenis = getLenis()
@@ -55,10 +57,10 @@ export default function Footer() {
 
         <div className={styles.bottom}>
           <p>
-            © {YEAR} {profile.name}. Feito com React, GSAP e Three.js.
+            © {YEAR} {profile.name}. {t.footer.madeWith}
           </p>
           <button type="button" className={styles.top} onClick={backToTop} data-cursor="hover">
-            Voltar ao topo
+            {t.footer.backToTop}
             <span className={styles.topIcon}>
               <FiArrowUp aria-hidden="true" />
             </span>

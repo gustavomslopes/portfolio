@@ -3,12 +3,14 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { FaGithub } from 'react-icons/fa'
 import { projects } from '../../data/projects'
 import { profile } from '../../data/profile'
+import { useLanguage } from '../../i18n/useLanguage'
 import Section from '../ui/Section'
 import Button from '../ui/Button'
 import ProjectCard from './ProjectCard'
 import styles from './Projects.module.css'
 
-const ALL = 'Todos'
+// Valor interno do filtro "Todos"; o texto exibido vem de t.projects.all
+const ALL = 'all'
 const EASE = [0.22, 1, 0.36, 1]
 
 /** Filtros = tecnologias que aparecem em 2 ou mais projetos (calculado sozinho). */
@@ -27,19 +29,18 @@ function buildFilters(list) {
 
 export default function Projects() {
   const [filter, setFilter] = useState(ALL)
+  const { t } = useLanguage()
   // useMemo: só recalcula os filtros se a lista de projetos mudar
   const filters = useMemo(() => buildFilters(projects), [])
 
   const visible = filter === ALL ? projects : projects.filter((p) => p.tags.includes(filter))
 
   return (
-    <Section id="projetos" index="02" title="Projetos">
+    <Section id="projetos" index="02" title={t.projects.title}>
       <div className={styles.toolbar}>
-        <p className={styles.intro}>
-          Projetos acadêmicos e pessoais, de sistemas embarcados a interpretadores e APIs.
-        </p>
+        <p className={styles.intro}>{t.projects.intro}</p>
 
-        <div className={styles.filters} role="group" aria-label="Filtrar projetos por tecnologia">
+        <div className={styles.filters} role="group" aria-label={t.projects.filterLabel}>
           {filters.map(([name, count]) => (
             <button
               key={name}
@@ -56,7 +57,10 @@ export default function Projects() {
                   transition={{ type: 'spring', stiffness: 400, damping: 32 }}
                 />
               )}
-              <span className={styles.filterText}>{name}</span>
+              <span className={styles.filterText}>
+                {/* "terms" traduz as poucas tags que mudam em inglês */}
+                {name === ALL ? t.projects.all : (t.terms[name] ?? name)}
+              </span>
               <span className={styles.filterCount}>{count}</span>
             </button>
           ))}
@@ -72,7 +76,7 @@ export default function Projects() {
             const index = projects.indexOf(project)
             return (
               <motion.li
-                key={project.title}
+                key={project.id}
                 layout
                 className={styles.item}
                 initial={{ opacity: 0, y: 60, scale: 0.96 }}
@@ -96,7 +100,7 @@ export default function Projects() {
         transition={{ duration: 0.8, ease: EASE }}
       >
         <Button href={profile.socials.github} external icon={<FaGithub />}>
-          Ver mais no GitHub
+          {t.projects.more}
         </Button>
       </motion.div>
     </Section>

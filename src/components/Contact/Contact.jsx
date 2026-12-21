@@ -5,6 +5,7 @@ import { FiArrowUpRight, FiCheck, FiCopy, FiMail } from 'react-icons/fi'
 import { gsap, useGSAP } from '../../lib/gsap'
 import { useIsTouch, useReducedMotion } from '../../hooks/useMediaQuery'
 import { profile } from '../../data/profile'
+import { useLanguage } from '../../i18n/useLanguage'
 import Section from '../ui/Section'
 import Button from '../ui/Button'
 import styles from './Contact.module.css'
@@ -12,26 +13,31 @@ import styles from './Contact.module.css'
 const EASE = [0.22, 1, 0.36, 1]
 
 const LINKS = [
-  { label: 'E-mail', value: profile.email, href: `mailto:${profile.email}`, icon: FiMail },
-  { label: 'LinkedIn', value: '/in/gustavomslopes', href: profile.socials.linkedin, icon: FaLinkedinIn },
-  { label: 'GitHub', value: '@gustavomslopes', href: profile.socials.github, icon: FaGithub },
+  { id: 'email', label: 'E-mail', value: profile.email, href: `mailto:${profile.email}`, icon: FiMail },
+  { id: 'linkedin', label: 'LinkedIn', value: '/in/gustavomslopes', href: profile.socials.linkedin, icon: FaLinkedinIn },
+  { id: 'github', label: 'GitHub', value: '@gustavomslopes', href: profile.socials.github, icon: FaGithub },
 ]
 
-/** Horário atual em Presidente Prudente (fuso de São Paulo), atualizado a cada 30s. */
-function useLocalTime() {
+/**
+ * Horário atual em Presidente Prudente (fuso de São Paulo), atualizado a cada 30s.
+ * `locale` define o formato: 'pt-BR' → 14:30, 'en-US' → 02:30 PM.
+ */
+function useLocalTime(locale) {
   const format = () =>
-    new Intl.DateTimeFormat('pt-BR', {
+    new Intl.DateTimeFormat(locale, {
       hour: '2-digit',
       minute: '2-digit',
       timeZone: 'America/Sao_Paulo',
     }).format(new Date())
 
-  const [time, setTime] = useState(format)
+  const [, setTick] = useState(0)
   useEffect(() => {
-    const id = setInterval(() => setTime(format()), 30_000)
+    // Só força uma nova renderização a cada 30s; o texto é calculado abaixo
+    const id = setInterval(() => setTick((tick) => tick + 1), 30_000)
     return () => clearInterval(id)
   }, [])
-  return time
+  // Calculado a cada renderização, então troca de formato junto com o idioma
+  return format()
 }
 
 export default function Contact() {
@@ -40,7 +46,8 @@ export default function Contact() {
   const [copied, setCopied] = useState(false)
   const isTouch = useIsTouch()
   const reduced = useReducedMotion()
-  const time = useLocalTime()
+  const { t, tr } = useLanguage()
+  const time = useLocalTime(t.htmlLang)
 
   useGSAP(
     () => {
@@ -84,7 +91,7 @@ export default function Contact() {
   }
 
   return (
-    <Section id="contato" index="04" title="Contato">
+    <Section id="contato" index="04" title={t.contact.title}>
       <div ref={root}>
         <a
           href={`mailto:${profile.email}`}
@@ -94,23 +101,20 @@ export default function Contact() {
           {/* Duas camadas com o mesmo texto: a de baixo só com contorno e a de
               cima preenchida, revelada por clip-path (um "recorte" animado) */}
           <span className={styles.ctaOutline} aria-hidden="true">
-            Vamos conversar?
+            {t.contact.cta}
           </span>
           <span ref={fill} className={styles.ctaFill}>
-            Vamos conversar?
+            {t.contact.cta}
           </span>
         </a>
 
         <div className={styles.grid}>
           <div className={styles.left}>
-            <p className={styles.text}>
-              Estou em busca de uma oportunidade de estágio. Se você tem uma vaga, um projeto ou
-              só quer trocar uma ideia, me mande uma mensagem.
-            </p>
+            <p className={styles.text}>{t.contact.text}</p>
 
             <div className={styles.actions}>
               <Button href={`mailto:${profile.email}`} variant="primary" icon={<FiMail />}>
-                Enviar e-mail
+                {t.contact.send}
               </Button>
 
               <button
@@ -131,7 +135,7 @@ export default function Contact() {
                     transition={{ duration: 0.35, ease: EASE }}
                   >
                     {copied ? <FiCheck /> : <FiCopy />}
-                    {copied ? 'Copiado!' : 'Copiar e-mail'}
+                    {copied ? t.contact.copied : t.contact.copy}
                   </motion.span>
                 </AnimatePresence>
               </button>
@@ -139,13 +143,13 @@ export default function Contact() {
 
             <p className={styles.time}>
               <span className={styles.timeDot} />
-              {profile.location} · {time} (horário local)
+              {tr(profile.location)} · {time} ({t.contact.localTime})
             </p>
           </div>
 
           <ul className={styles.links}>
-            {LINKS.map(({ label, value, href, icon: Icon }) => (
-              <li key={label} data-contact-row>
+            {LINKS.map(({ id, label, value, href, icon: Icon }) => (
+              <li key={id} data-contact-row>
                 <a
                   href={href}
                   className={styles.link}

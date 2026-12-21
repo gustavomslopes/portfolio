@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useInView } from 'framer-motion'
 import { useReducedMotion } from '../../hooks/useMediaQuery'
+import { useLanguage } from '../../i18n/useLanguage'
 import WindowBar from './WindowBar'
 import styles from './TerminalCover.module.css'
 
@@ -17,6 +18,7 @@ const isTyped = (line) => line.kind === 'cmd' || line.kind === 'typed'
  */
 export default function TerminalCover({ session }) {
   const ref = useRef(null)
+  const { t } = useLanguage() // só o rótulo para leitores de tela; a saída é a real, em português
   // useInView (framer-motion): vira true quando 40% do terminal está visível
   const inView = useInView(ref, { once: true, amount: 0.4 })
   const reduced = useReducedMotion()
@@ -68,7 +70,7 @@ export default function TerminalCover({ session }) {
       className={styles.terminal}
       style={{ '--cols': session.cols }}
       role="img"
-      aria-label={`Terminal mostrando a execução real do programa (${session.title})`}
+      aria-label={t.projects.terminalLabel(session.title)}
     >
       <WindowBar title={session.title} />
 

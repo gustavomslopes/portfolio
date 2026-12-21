@@ -1,0 +1,46 @@
+.toggle {
+  display: flex;
+  height: 44px; /* mesma altura do botão do menu no celular */
+  padding: 0.3rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(20, 20, 20, 0.5);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  transition: border-color 0.3s;
+}
+
+.toggle:hover {
+  border-color: var(--border-strong);
+}
+
+.option {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 2.4rem;
+  border-radius: 999px;
+  color: var(--text-dim);
+  transition: color 0.3s;
+}
+
+.toggle:hover .option {
+  color: var(--text-muted);
+}
+
+/* Idioma ativo: texto escuro sobre a pílula clara */
+.toggle .active {
+  color: var(--bg);
+}
+
+.pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.label {
+  position: relative; /* fica acima da pílula */
+}

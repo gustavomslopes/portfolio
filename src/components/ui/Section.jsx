@@ -30,7 +30,9 @@ export default function Section({ id, index, title, children, className = '' }) 
           '-=0.8',
         )
     },
-    { scope: root, dependencies: [reduced] },
+    // title nas dependências: ao trocar o idioma a animação roda de novo com o
+    // título novo; revertOnUpdate desfaz a anterior (inclusive o SplitText) antes
+    { scope: root, dependencies: [reduced, title], revertOnUpdate: true },
   )
 
   return (
@@ -43,7 +45,9 @@ export default function Section({ id, index, title, children, className = '' }) 
             </span>
             <span ref={line} className={styles.line} />
           </div>
-          <h2 ref={heading} className={styles.title}>
+          {/* key={title}: o SplitText "quebra" o texto em vários elementos, e o React
+              não consegue mais atualizá-lo; trocando a key ele cria um <h2> novo */}
+          <h2 key={title} ref={heading} className={styles.title}>
             {title}
           </h2>
         </header>

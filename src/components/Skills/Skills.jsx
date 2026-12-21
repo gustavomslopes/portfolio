@@ -5,6 +5,7 @@ import { useIsTouch, useReducedMotion } from '../../hooks/useMediaQuery'
 import { allSkills, skillGroups, softSkills } from '../../data/skills'
 import { getTechIcon } from '../../data/techIcons'
 import { certificates } from '../../data/certificates'
+import { useLanguage } from '../../i18n/useLanguage'
 import Section from '../ui/Section'
 import IconSphere from '../effects/IconSphere'
 import styles from './Skills.module.css'
@@ -13,6 +14,9 @@ export default function Skills() {
   const root = useRef(null)
   const reduced = useReducedMotion()
   const isTouch = useIsTouch()
+  const { t, tr } = useLanguage()
+  // Nome exibido de uma tecnologia (a maioria é igual nos dois idiomas)
+  const term = (name) => t.terms[name] ?? name
 
   // Celular (sem hover): o bloco "acende" quando passa pelo centro da tela.
   // O rootMargin reduz a área observada a uma faixa de 30% no meio da tela.
@@ -85,25 +89,20 @@ export default function Skills() {
   )
 
   return (
-    <Section id="competencias" index="03" title="Competências">
+    <Section id="competencias" index="03" title={t.skills.title}>
       <div ref={root}>
         <div className={styles.stack}>
           <div className={styles.stackText}>
-            <p className={styles.stackLabel}>Minha stack</p>
-            <p className={styles.stackLead}>
-              Do hardware ao front-end: as linguagens, frameworks e ferramentas que uso nos meus
-              projetos.
-            </p>
+            <p className={styles.stackLabel}>{t.skills.stackLabel}</p>
+            <p className={styles.stackLead}>{t.skills.stackLead}</p>
             <p className={styles.stackFocus}>
-              <span className={styles.stackFocusLabel}>Em foco</span>
+              <span className={styles.stackFocusLabel}>{t.skills.focus}</span>
               {/* key muda a cada troca → o React recria o span e a animação CSS roda de novo */}
               <span key={focus} className={styles.stackFocusName}>
-                {focus}
+                {term(focus)}
               </span>
             </p>
-            <p className={styles.stackHint}>
-              {isTouch ? 'Arraste para girar' : 'Mova o mouse sobre a esfera para girar'}
-            </p>
+            <p className={styles.stackHint}>{isTouch ? t.skills.hintTouch : t.skills.hintMouse}</p>
           </div>
 
           <IconSphere items={allSkills} onFocusChange={setFocus} />
@@ -111,8 +110,8 @@ export default function Skills() {
 
         <div className={styles.groups}>
           {skillGroups.map((group) => (
-            <article key={group.title} data-group className={styles.group}>
-              <h3 className={styles.groupTitle}>{group.title}</h3>
+            <article key={group.title.pt} data-group className={styles.group}>
+              <h3 className={styles.groupTitle}>{tr(group.title)}</h3>
               <ul className={styles.tiles}>
                 {group.items.map((item) => {
                   const { icon: Icon, color } = getTechIcon(item)
@@ -122,7 +121,7 @@ export default function Skills() {
                       <span className={styles.tileIcon}>
                         <Icon aria-hidden="true" />
                       </span>
-                      <span className={styles.tileName}>{item}</span>
+                      <span className={styles.tileName}>{term(item)}</span>
                     </li>
                   )
                 })}
@@ -132,13 +131,13 @@ export default function Skills() {
         </div>
 
         <p className={styles.soft}>
-          <span>Pessoais</span>
-          {softSkills.join(' · ')}
+          <span>{t.skills.soft}</span>
+          {tr(softSkills).join(' · ')}
         </p>
 
         <div className={styles.certs}>
           <header className={styles.certsHead}>
-            <h3 className={styles.certsTitle}>Cursos e certificados</h3>
+            <h3 className={styles.certsTitle}>{t.skills.certs}</h3>
             <span className={styles.certsCount}>
               {String(certificates.length).padStart(2, '0')}
             </span>
@@ -152,20 +151,20 @@ export default function Skills() {
                     {cert.year}
                   </span>
                   <span data-cert-cell className={styles.certName}>
-                    {cert.name}
+                    {tr(cert.name)}
                     {cert.url && <FiArrowUpRight className={styles.certArrow} aria-hidden="true" />}
                   </span>
                   <span data-cert-cell className={styles.certIssuer}>
                     {cert.issuer}
                   </span>
                   <span data-cert-cell className={styles.certHours}>
-                    {cert.hours}
+                    {tr(cert.hours)}
                   </span>
                 </>
               )
 
               return (
-                <li key={cert.name} data-cert className={styles.cert}>
+                <li key={cert.id} data-cert className={styles.cert}>
                   <span data-cert-line className={styles.certLine} aria-hidden="true" />
                   {/* com link de verificação, a linha inteira vira um link */}
                   {cert.url ? (

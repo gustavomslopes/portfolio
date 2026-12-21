@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useInView } from 'framer-motion'
 import { useReducedMotion } from '../../hooks/useMediaQuery'
+import { useLanguage } from '../../i18n/useLanguage'
 import WindowBar from './WindowBar'
 import styles from './WindowCover.module.css'
 
@@ -20,6 +21,7 @@ export default function WindowCover({ title, images }) {
   const reduced = useReducedMotion()
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
+  const { t, tr } = useLanguage()
 
   // Agenda a próxima troca. Como `index` está nas dependências, clicar numa
   // bolinha reinicia a contagem do zero.
@@ -46,7 +48,7 @@ export default function WindowCover({ title, images }) {
           <motion.img
             key={current.src}
             src={current.src}
-            alt={current.alt}
+            alt={tr(current.alt)}
             className={styles.image}
             loading="lazy"
             initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 1.04, filter: 'blur(6px)' }}
@@ -63,7 +65,7 @@ export default function WindowCover({ title, images }) {
                 key={image.src}
                 type="button"
                 className={`${styles.dot} ${i === index ? styles.dotActive : ''}`}
-                aria-label={`Mostrar print ${i + 1} de ${images.length}`}
+                aria-label={t.projects.showShot(i + 1, images.length)}
                 aria-current={i === index}
                 onClick={() => setIndex(i)}
                 data-cursor="hover"

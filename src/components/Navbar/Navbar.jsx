@@ -4,14 +4,12 @@ import { useScrollDirection } from '../../hooks/useScrollDirection'
 import { useActiveSection } from '../../hooks/useActiveSection'
 import { getLenis } from '../../hooks/useLenis'
 import { profile } from '../../data/profile'
+import { useLanguage } from '../../i18n/useLanguage'
+import LanguageToggle from './LanguageToggle'
 import styles from './Navbar.module.css'
 
-const LINKS = [
-  { id: 'sobre', label: 'Sobre' },
-  { id: 'projetos', label: 'Projetos' },
-  { id: 'competencias', label: 'Competências' },
-  { id: 'contato', label: 'Contato' },
-]
+// ids das seções; o texto de cada link vem de t.nav.sections (ui.js)
+const LINKS = ['sobre', 'projetos', 'competencias', 'contato'].map((id) => ({ id }))
 
 const EASE = [0.22, 1, 0.36, 1]
 
@@ -30,6 +28,7 @@ function scrollToSection(id) {
 
 export default function Navbar({ visible }) {
   const [open, setOpen] = useState(false)
+  const { t } = useLanguage()
   const { direction, atTop } = useScrollDirection()
   const active = useActiveSection(['inicio', ...LINKS.map((link) => link.id)])
 
@@ -63,7 +62,7 @@ export default function Navbar({ visible }) {
         animate={{ y: hidden ? '-100%' : '0%' }}
         transition={{ duration: 0.6, ease: EASE }}
       >
-        <nav className={`container ${styles.nav}`} aria-label="Principal">
+        <nav className={`container ${styles.nav}`} aria-label={t.nav.label}>
           <a
             href="#inicio"
             className={styles.logo}
@@ -73,41 +72,46 @@ export default function Navbar({ visible }) {
             GL<span className={styles.logoDot}>.</span>
           </a>
 
-          <ul className={styles.links}>
-            {LINKS.map((link) => (
-              <li key={link.id}>
-                <a
-                  href={`#${link.id}`}
-                  className={`${styles.link} ${active === link.id ? styles.active : ''}`}
-                  onClick={(event) => handleClick(event, link.id)}
-                  data-cursor="hover"
-                >
-                  {/* layoutId: o mesmo "id" em lugares diferentes faz o framer-motion
-                      animar a pílula deslizando de um link para o outro */}
-                  {active === link.id && (
-                    <motion.span
-                      layoutId="nav-pill"
-                      className={styles.pill}
-                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    />
-                  )}
-                  <span className={styles.linkText}>{link.label}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          <button
-            type="button"
-            className={styles.burger}
-            aria-expanded={open}
-            aria-controls="menu-mobile"
-            aria-label={open ? 'Fechar menu' : 'Abrir menu'}
-            onClick={() => setOpen((value) => !value)}
-          >
-            <span />
-            <span />
-          </button>
+          {/* Lado direito: links (só no PC), idioma e botão do menu (só no celular) */}
+          <div className={styles.right}>
+            <ul className={styles.links}>
+              {LINKS.map((link) => (
+                <li key={link.id}>
+                  <a
+                    href={`#${link.id}`}
+                    className={`${styles.link} ${active === link.id ? styles.active : ''}`}
+                    onClick={(event) => handleClick(event, link.id)}
+                    data-cursor="hover"
+                  >
+                    {/* layoutId: o mesmo "id" em lugares diferentes faz o framer-motion
+                        animar a pílula deslizando de um link para o outro */}
+                    {active === link.id && (
+                      <motion.span
+                        layoutId="nav-pill"
+                        className={styles.pill}
+                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      />
+                    )}
+                    <span className={styles.linkText}>{t.nav.sections[link.id]}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+  
+            <LanguageToggle />
+  
+            <button
+              type="button"
+              className={styles.burger}
+              aria-expanded={open}
+              aria-controls="menu-mobile"
+              aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
+              onClick={() => setOpen((value) => !value)}
+            >
+              <span />
+              <span />
+            </button>
+          </div>
         </nav>
       </motion.header>
 
@@ -135,7 +139,7 @@ export default function Navbar({ visible }) {
                     transition={{ duration: 0.7, ease: EASE, delay: 0.2 + i * 0.07 }}
                   >
                     <span className={styles.mobileIndex}>0{i + 1}</span>
-                    {link.label}
+                    {t.nav.sections[link.id]}
                   </motion.a>
                 </li>
               ))}
