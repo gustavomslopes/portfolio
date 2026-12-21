@@ -13,16 +13,6 @@ import bjjTreino from '../assets/projects/academia-bjj-2.png'
 
 export const projects = [
   {
-    title: 'RemedySync',
-    description:
-      'Caixa organizadora de medicamentos para idosos, feita para a ONG Movita Care. Protótipo com ESP32, sensor de peso (HX711), microservos e buzzer, e app Android em Java com histórico e alertas via Wi-Fi.',
-    tags: ['Java', 'Android', 'ESP32', 'IoT'],
-    team: 'Equipe de 7 pessoas',
-    image: null,
-    repo: '',
-    demo: '',
-  },
-  {
     title: 'Mané Delivery',
     description:
       'Sistema desktop de gestão de pedidos com cadastros, acompanhamento de status, camada de acesso a dados (DAL), relatórios em PDF e gráficos de vendas.',
@@ -74,6 +64,16 @@ export const projects = [
     image: null,
     terminal: huffmanSession,
     repo: 'https://github.com/gustavomslopes/codificacao-e-decodificacao-huffman',
+    demo: '',
+  },
+  {
+    title: 'RemedySync',
+    description:
+      'Caixa organizadora de medicamentos para idosos, feita para a ONG Movita Care. Protótipo com ESP32, sensor de peso (HX711), microservos e buzzer, e app Android em Java com histórico e alertas via Wi-Fi.',
+    tags: ['Java', 'Android', 'ESP32', 'IoT'],
+    team: 'Equipe de 7 pessoas',
+    image: null,
+    repo: '',
     demo: '',
   },
 ]
