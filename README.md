@@ -4,7 +4,7 @@ Meu site de portfólio: projetos, competências, certificados e contato, em uma 
 
 **[Ver o site no ar](https://gustavomslopes.vercel.app)**
 
-![Prévia do portfólio](public/og-image.png)
+![Prévia do portfólio](public/og-image-2x.png)
 
 ## Destaques
 
