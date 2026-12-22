@@ -6,7 +6,7 @@ export const ui = {
   pt: {
     htmlLang: 'pt-BR',
     pageTitle: 'Gustavo Lopes · Portfólio',
-    pageDescription: 'Portfólio pessoal: projetos, competências, certificados e contato.',
+    pageDescription: 'Portfólio de Gustavo Lopes, desenvolvedor full stack e estudante de Ciência da Computação: projetos, competências e certificados.',
     loading: 'Carregando',
     loaderWord: 'Portfólio',
 
@@ -81,7 +81,7 @@ export const ui = {
   en: {
     htmlLang: 'en-US',
     pageTitle: 'Gustavo Lopes · Portfolio',
-    pageDescription: 'Personal portfolio: projects, skills, certificates and contact.',
+    pageDescription: 'Portfolio of Gustavo Lopes, full stack developer and Computer Science student: projects, skills and certificates.',
     loading: 'Loading',
     loaderWord: 'Portfolio',
 
