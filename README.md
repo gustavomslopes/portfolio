@@ -2,6 +2,8 @@
 
 Meu site de portfólio: projetos, competências, certificados e contato, em uma página única, responsiva e disponível em português e inglês.
 
+**[Ver o site no ar](https://gustavomslopes.vercel.app)**
+
 ![Prévia do portfólio](public/og-image.png)
 
 ## Destaques

@@ -12,7 +12,17 @@
 
     <!-- Open Graph: prévia que aparece ao colar o link no LinkedIn, WhatsApp etc.
          Fica fixa aqui porque os robôs dessas redes não executam JavaScript.
-         Quando o domínio existir, entram og:url, og:image e canonical (URL completa). -->
+         og:url, og:image e canonical exigem a URL completa: ao mudar de domínio,
+         troque o endereço nas três. (canonical = endereço oficial para os buscadores) -->
+    <link rel="canonical" href="https://gustavomslopes.vercel.app/" />
+    <meta property="og:url" content="https://gustavomslopes.vercel.app/" />
+    <meta property="og:image" content="https://gustavomslopes.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Gustavo Lopes, Desenvolvedor Full Stack, ao lado de uma esfera de partículas"
+    />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Gustavo Lopes" />
     <meta property="og:title" content="Gustavo Lopes · Desenvolvedor Full Stack" />
