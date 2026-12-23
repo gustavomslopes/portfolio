@@ -48,11 +48,11 @@ export const profile = {
     highlights: {
       pt: [
         'Certificado de Honra ao Mérito em todos os termos',
-        'Melhor média da turma no 2º e no 3º termo e 2ª melhor média no 1º termo',
+        'Melhor média da turma no 2º e no 3º termo e 3ª melhor média no 1º termo',
       ],
       en: [
         'Certificate of Merit in every term',
-        'Highest GPA in the class in the 2nd and 3rd terms, and 2nd highest in the 1st term',
+        'Highest GPA in the class in the 2nd and 3rd terms, and 3rd highest in the 1st term',
       ],
     },
   },
