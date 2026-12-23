@@ -24,3 +24,4 @@ Site de portfólio pessoal para mostrar projetos, competências e currículo a r
 - Nunca coloque meu número de telefone no site.
 - Contatos permitidos: e-mail, LinkedIn e GitHub.
 - O currículo público fica em `public/curriculo-gustavo-lopes.pdf` (versão sem telefone).
+- O currículo em inglês fica em `public/resume-gustavo-lopes.pdf` (também sem telefone), gerado a partir de `curriculo/resume-en.html`.

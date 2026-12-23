@@ -1,0 +1,193 @@
+<!doctype html>
+<!--
+  Fonte do currículo em inglês (public/resume-gustavo-lopes.pdf).
+  Para atualizar: edite este arquivo, abra no navegador e use Ctrl+P > Salvar como PDF
+  (sem cabeçalhos e rodapés). Não incluir número de telefone.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Gustavo Lopes - Résumé</title>
+    <style>
+      /* @page define o papel e as margens usadas na impressão */
+      @page {
+        size: A4;
+        margin: 15mm 17mm;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #1f1e1d;
+        font: 10.5pt/1.45 'Segoe UI', Arial, sans-serif;
+      }
+      h1,
+      h2 {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-weight: 400;
+      }
+      h1 {
+        margin: 0 0 6pt;
+        font-size: 22pt;
+        line-height: 1.2;
+      }
+      h2 {
+        margin: 15pt 0 5pt;
+        font-size: 14.5pt;
+        /* evita que o título fique sozinho no fim da página */
+        break-after: avoid;
+      }
+      p {
+        margin: 0 0 4pt;
+      }
+      ul {
+        margin: 0;
+        padding-left: 16pt;
+      }
+      li {
+        margin-bottom: 2.5pt;
+      }
+      /* cada projeto/experiência fica inteiro na mesma página */
+      .entry {
+        break-inside: avoid;
+        margin-bottom: 5pt;
+      }
+      a {
+        color: #1a5fb4;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Gustavo Medeiros Scheidegger Lopes</h1>
+    <p>
+      Computer Science Student | Full Stack Developer | Java, C/C++, Python, React and Node.js |
+      Teaching Assistant
+    </p>
+    <p>Presidente Prudente, Brazil · <a href="mailto:gustavomsl120307@gmail.com">gustavomsl120307@gmail.com</a></p>
+    <p>
+      <a href="https://www.linkedin.com/in/gustavomslopes">linkedin.com/in/gustavomslopes</a> ·
+      <a href="https://github.com/gustavomslopes">github.com/gustavomslopes</a>
+    </p>
+
+    <h2>Summary</h2>
+    <p>
+      5th-term Computer Science student at UNOESTE, focused on turning real problems into working
+      solutions. Experience in software development (Java, C, Python, JavaScript), relational
+      databases and team projects, plus communication practice as a university teaching assistant.
+      Looking for an internship to start my career and learn from experienced teams.
+    </p>
+
+    <h2>Education</h2>
+    <ul>
+      <li class="entry">
+        <strong>B.Sc. in Computer Science</strong> — UNOESTE, Presidente Prudente, Brazil · Feb 2025 –
+        Dec 2028 (expected)
+        <ul>
+          <li>
+            Certificate of Merit in every term: highest GPA in the class in the 2nd and 3rd terms, and
+            3rd highest in the 1st term
+          </li>
+          <li>
+            Coursework: Databases I, Operating Systems I, Algorithms and Programming Techniques I and
+            II, Data Structures I and II, Computer Architecture I and II, Data Science, Logic,
+            Programming Languages
+          </li>
+        </ul>
+      </li>
+    </ul>
+
+    <h2>Experience</h2>
+    <ul>
+      <li class="entry">
+        <strong>Teaching Assistant</strong> — UNOESTE (part-time) · Aug 2026 – present
+        <ul>
+          <li>Office hours for students, reinforcing course content outside class time</li>
+          <li>
+            Supporting the professor in class, answering students' questions in real time during
+            lectures
+          </li>
+        </ul>
+      </li>
+    </ul>
+
+    <h2>Projects</h2>
+    <ul>
+      <li class="entry">
+        <strong>RemedySync — pill organizer box for elderly people</strong> (team of 7, NGO Movita
+        Care)
+        <ul>
+          <li>Requirements gathering through a field visit and an interview with the institution's nurse</li>
+          <li>
+            Prototype with an ESP32, a load cell (HX711), micro servos and a buzzer; Java Android app
+            with history and Wi-Fi alerts
+          </li>
+        </ul>
+      </li>
+      <li class="entry">
+        <strong>Mané Delivery — order management system</strong> (Java, JavaFX, PostgreSQL; team of 3)
+        — <a href="https://github.com/gustavomslopes/mane-delivery">github.com/gustavomslopes/mane-delivery</a>
+        <ul>
+          <li>Desktop application with records, orders and status tracking, using a data access layer (DAL)</li>
+          <li>PDF reports and sales charts from the PostgreSQL database</li>
+        </ul>
+      </li>
+      <li class="entry">
+        <strong>Mini-DBMS: SQL interpreter in C</strong> —
+        <a href="https://github.com/gustavomslopes/bd-com-listas-encadeadas-dinamicas">github.com/gustavomslopes/bd-com-listas-encadeadas-dinamicas</a>
+        <ul>
+          <li>
+            Tokenizes and runs SQL commands (DDL and DML) with WHERE, AND/OR, BETWEEN, primary and
+            foreign keys, built on dynamic linked lists
+          </li>
+        </ul>
+      </li>
+      <li class="entry">
+        <strong>BJJ Academia — REST API for a jiu-jitsu gym</strong> (Java, Spring Boot, SQLite) —
+        <a href="https://github.com/gustavomslopes/academia-bjj">github.com/gustavomslopes/academia-bjj</a>
+        <ul>
+          <li>
+            Endpoints for registering athletes and logging training sessions, persisted in SQLite and
+            consumed by a JavaScript front-end
+          </li>
+        </ul>
+      </li>
+      <li class="entry">
+        <strong>Text compression with a Huffman tree</strong> (C) —
+        <a href="https://github.com/gustavomslopes/codificacao-e-decodificacao-huffman">github.com/gustavomslopes/codificacao-e-decodificacao-huffman</a>
+        <ul>
+          <li>
+            Word-based encoding, bit-by-bit writing to a binary file and tree reconstruction for
+            decoding
+          </li>
+        </ul>
+      </li>
+    </ul>
+
+    <h2>Technical Skills</h2>
+    <ul>
+      <li><strong>Languages:</strong> Java, C, C++, Python, JavaScript, HTML/CSS, Swift</li>
+      <li>
+        <strong>Frameworks and data:</strong> Node.js, Express, React, SQL, PostgreSQL, MySQL, SQLite,
+        MongoDB, REST APIs, Power BI
+      </li>
+      <li>
+        <strong>Hardware and IT:</strong> Windows and basic Linux, basic hardware knowledge and
+        prototyping with ESP32
+      </li>
+      <li><strong>Tools:</strong> Git/GitHub, Postman, VS Code, Claude Code</li>
+      <li><strong>Soft skills:</strong> communication, teamwork, proactivity, fast learning</li>
+      <li><strong>Spoken languages:</strong> Portuguese (native) · English (intermediate)</li>
+    </ul>
+
+    <h2>Courses and Certificates</h2>
+    <ul>
+      <li>Claude Code 101 — Anthropic / Claude Academy (2026)</li>
+      <li>Microsoft Power BI — SENAI (32h, 2025)</li>
+      <li>Algorithms and OOP with Swift — HackaTruck/IBM (50h, 2025)</li>
+      <li>Cloud Services with Swift and Cognitive Services — HackaTruck/IBM (100h, 2025)</li>
+      <li>Complete Python from Zero to Advanced — Udemy (26.5h, 2025)</li>
+      <li>GenAI &amp; Data — DIO/Bradesco (52h, 2026)</li>
+    </ul>
+  </body>
+</html>

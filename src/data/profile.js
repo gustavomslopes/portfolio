@@ -14,8 +14,9 @@ export const profile = {
   },
   location: { pt: 'Presidente Prudente/SP', en: 'Presidente Prudente, Brazil' },
   email: 'gustavomsl120307@gmail.com',
-  cvPath: '/curriculo-gustavo-lopes.pdf',
-  cvFileName: 'curriculo-gustavo-lopes.pdf',
+  // Arquivos em public/; o inglês é gerado a partir de curriculo/resume-en.html
+  cvPath: { pt: '/curriculo-gustavo-lopes.pdf', en: '/resume-gustavo-lopes.pdf' },
+  cvFileName: { pt: 'curriculo-gustavo-lopes.pdf', en: 'resume-gustavo-lopes.pdf' },
   socials: {
     linkedin: 'https://www.linkedin.com/in/gustavomslopes',
     github: 'https://github.com/gustavomslopes',

@@ -165,8 +165,8 @@ export default function Hero({ ready }) {
           </div>
           <div data-hero-btn>
             <Button
-              href={profile.cvPath}
-              download={profile.cvFileName}
+              href={tr(profile.cvPath)}
+              download={tr(profile.cvFileName)}
               variant="primary"
               icon={<FiDownload />}
             >
